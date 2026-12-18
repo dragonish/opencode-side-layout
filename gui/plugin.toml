@@ -1,0 +1,14 @@
+id = "side-layout"
+name = "Side Layout"
+version = "0.1.0"
+contract = "1.20"
+description = "Open your configured panels in the side, split, and bottom panes of every new session"
+entry = "init.js"
+
+[[stores]]
+name = "layout"
+scope = "global"
+
+[[stores]]
+name = "side-layout-initialized"
+scope = "session"

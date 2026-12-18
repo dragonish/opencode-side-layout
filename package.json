@@ -1,0 +1,43 @@
+{
+  "name": "opencode-side-layout",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "OpenCode Desktop plugin: open your configured panels in the side, split, and bottom panes of every new session",
+  "scripts": {
+    "build": "esbuild src/init.ts --bundle --platform=neutral --format=cjs --target=es2022 --external:@opencode/plugin --external:@opencode/ui --outfile=gui/init.js",
+    "dev": "esbuild src/init.ts --bundle --platform=neutral --format=cjs --target=es2022 --external:@opencode/plugin --external:@opencode/ui --outfile=gui/init.js --watch",
+    "prepack": "npm run typecheck && npm run build",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "exports": {
+    "./gui-experimental": "./gui/plugin.toml"
+  },
+  "files": [
+    "gui"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "opencode-desktop",
+    "layout",
+    "side-panel"
+  ],
+  "author": "dragonish",
+  "license": "MIT",
+  "homepage": "https://github.com/dragonish/opencode-side-layout#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dragonish/opencode-side-layout.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dragonish/opencode-side-layout/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "^2.6.3",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}
